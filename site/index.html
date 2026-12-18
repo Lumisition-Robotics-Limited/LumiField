@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LumiField — DEM-First Agentic Procedural Outdoor Scene Compiler for Embodied Robotics</title>
+<meta name="description" content="LumiField compiles real 1 m LiDAR DEMs into simulation-ready outdoor worlds—with 30-tool live Isaac Sim MCP, 3-Gate Critic, Fake-Depth OpenUSD, multi-simulator export, and T0->T1 mutations.">
+<meta property="og:title" content="LumiField · Procedural Outdoor Worlds for Embodied Robotics">
+<meta property="og:description" content="DEM-first agentic procedural outdoor scene compiler with Fake-Depth dual-layer OpenUSD, 30-tool live Isaac Sim MCP, and multi-simulator export by Lumisition Robotics.">
+<meta property="og:image" content="https://lumisition-robotics-limited.github.io/LumiField/media/img/film_poster.webp">
+<meta name="theme-color" content="#0c0d11">
+<link rel="alternate" hreflang="zh-CN" href="https://lumisition-robotics-limited.github.io/LumiField/zh.html">
+<link rel="alternate" hreflang="en" href="https://lumisition-robotics-limited.github.io/LumiField/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="lab nav-lab" href="https://github.com/Lumisition-Robotics-Limited" aria-label="Lumisition Robotics">
+    <img src="assets/brand/lumisition_logo.webp" width="800" height="125" alt="Lumisition Robotics">
+  </a>
+  <span class="nav-divider" aria-hidden="true"></span>
+  <a class="nav-mark" href="#top" aria-label="LumiField, back to top">
+    <img src="assets/brand/lumifield_wordmark.svg" width="110" height="22" alt="LumiField">
+  </a>
+  <nav class="nav-sections" aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#method">Pipeline</a>
+    <a href="#architecture">Physics</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#robots">Robots &amp; Tasks</a>
+    <a href="#quickstart">Quickstart</a>
+    <a class="nav-lang" href="zh.html" lang="zh-CN" title="切换到中文版">中文</a>
+    <a class="nav-gh" href="https://github.com/Lumisition-Robotics-Limited/LumiField" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      <span>GitHub</span>
+    </a>
+  </nav>
+</header>
+
+<main>
+<!-- Hero: Graphite cyclorama studio layout matching our official LumiField film -->
+<section class="hero" id="top">
+  <svg class="hero-contours" viewBox="0 0 1600 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-120 210 C220 120, 480 290, 820 175 C1150 70, 1420 235, 1740 120" stroke="rgba(255,48,76,0.08)" stroke-width="1.4"/>
+    <path d="M-120 295 C250 205, 510 365, 860 250 C1180 145, 1450 310, 1740 195" stroke="rgba(255,48,76,0.06)" stroke-width="1.2"/>
+    <path d="M-120 680 C290 590, 590 760, 960 645 C1290 545, 1500 705, 1740 610" stroke="rgba(255,48,76,0.06)" stroke-width="1.2"/>
+    <ellipse cx="1220" cy="450" rx="430" ry="260" stroke="rgba(255,48,76,0.07)" stroke-width="1.2" transform="rotate(-14 1220 450)"/>
+    <ellipse cx="1220" cy="450" rx="310" ry="185" stroke="rgba(255,48,76,0.05)" stroke-width="1.1" transform="rotate(-14 1220 450)"/>
+  </svg>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <a class="lab hero-lab" href="https://github.com/Lumisition-Robotics-Limited">
+        <img src="assets/brand/lumisition_logo.webp" width="800" height="125" alt="Lumisition Robotics">
+      </a>
+      <h1 class="hero-mark">
+        <img src="assets/brand/lumifield_wordmark.svg" width="390" height="80" alt="LumiField">
+      </h1>
+      <p class="tagline">Procedural outdoor worlds, built for robots.</p>
+      <p class="subline">Real 1 m LiDAR DEMs compiled into simulation-ready outdoor worlds—Fake-Depth OpenUSD, live Isaac Sim MCP, and multi-simulator export.</p>
+      <div class="links">
+        <a class="btn primary" href="#film">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          Watch the film
+        </a>
+        <a class="btn" href="https://github.com/Lumisition-Robotics-Limited/LumiField" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          Code on GitHub
+        </a>
+        <a class="btn" href="#quickstart">Quickstart</a>
+      </div>
+    </div>
+
+    <figure class="hero-render">
+      <img
+        src="media/img/hero_split_1920.webp"
+        srcset="media/img/hero_split_1200.webp 1200w, media/img/hero_split_1920.webp 1383w"
+        sizes="(max-width: 1040px) 100vw, 56vw"
+        width="1383"
+        height="912"
+        alt="LumiField outdoor diorama mid-generation: photoreal alpine trail terrain on the lower left meeting semantic collider envelopes on the upper right along a red scanline.">
+      <div class="hero-render-pills" aria-hidden="true">
+        <span><i class="dot pbr"></i>Photoreal T0 Assembly · PBR + PhysX</span>
+        <span><i class="dot env"></i>3D Field Envelopes · 0.10 m DEM</span>
+      </div>
+    </figure>
+  </div>
+
+  <div class="meta-line">
+    <p class="meta-title">LumiField: DEM-First Agentic Procedural Outdoor Scene Compiler</p>
+    <p class="meta-sub"><b>Lumisition Robotics</b> · OpenUSD · Isaac Sim · Nav2 · MuJoCo</p>
+  </div>
+</section>
+
+<!-- Official Film -->
+<section class="section film" id="film" aria-label="Film">
+  <div class="wrap">
+    <figure class="film-card">
+      <video id="film-video" controls preload="none" playsinline poster="media/img/film_poster.webp" src="media/video/lumifield_film.mp4"></video>
+      <figcaption>
+        <span><b>LumiField Official Film.</b> Fake-Depth visual-physics decoupling, agentic scene compiler, nine biomes, multi-embodiment tasks, and extreme field hazards.</span>
+        <span class="badge brand">LumiField Film</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Overview & KPIs -->
+<section class="section" id="overview">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Overview</p>
+    <h2>Whole wild worlds, not synthetic noise.</h2>
+    <p class="lead">LumiField compiles real 1 m LiDAR DEMs into metric outdoor worlds—with 2.5D kinodynamic trails, D8 hydrology, Fake-Depth OpenUSD, T0→T1 mutations, and multi-simulator export.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="kpis" role="list" aria-label="Key framework metrics">
+      <div class="kpi" role="listitem">
+        <span class="kpi-v">30</span>
+        <span class="kpi-l">MCP tools</span>
+        <span class="kpi-c">Compiler, Greybox→High-Poly lift &amp; live Isaac Sim RGBD/Semantic</span>
+      </div>
+      <div class="kpi" role="listitem">
+        <span class="kpi-v">6</span>
+        <span class="kpi-l">Robot embodiments</span>
+        <span class="kpi-c">Go2, Medium Quadruped, Wheeled-Legged, M20, G1 &amp; Manipulator</span>
+      </div>
+      <div class="kpi" role="listitem">
+        <span class="kpi-v">0.10<span class="accent">m</span></span>
+        <span class="kpi-l">Metric DEM worlds</span>
+        <span class="kpi-c">1 m LiDAR priors, <code>μ = 0.18–0.80</code> friction &amp; Fake-Depth USD</span>
+      </div>
+      <div class="kpi" role="listitem">
+        <span class="kpi-v">3<span class="accent">+</span>1</span>
+        <span class="kpi-l">Verification gates</span>
+        <span class="kpi-c">2.5D A*, Craft, Clearance + optional Cycles 5-view audit</span>
+      </div>
+    </div>
+
+    <!-- Core Capabilities (6-pillar bento) -->
+    <div class="bento-grid" aria-label="Core LumiField capabilities">
+      <div class="bento-card">
+        <span class="bento-num">01 · OPEN DEM &amp; 2.5D A*</span>
+        <h3>Real 1 m DEMs to WorldPlan</h3>
+        <p>Order-3 cubic 0.10 m priors, 2.5D kinodynamic A* routing, and junction-faded bench cuts.</p>
+      </div>
+      <div class="bento-card">
+        <span class="bento-num">02 · ACTIVE-VISION MCP</span>
+        <h3>Greybox Lift &amp; Live Isaac Sim</h3>
+        <p>4-phase Greybox 4-view layout → High-Poly lift → live 6-DoF RGBD &amp; 15-class semantic repair.</p>
+      </div>
+      <div class="bento-card">
+        <span class="bento-num">03 · DUAL-LAYER OPENUSD</span>
+        <h3>Fake-Depth &amp; Per-Surface μ(x,y)</h3>
+        <p>Rigid terrain with PhysX friction subsets (<code>μ = 0.18–0.80</code>) separated from zero-collision foliage.</p>
+      </div>
+      <div class="bento-card">
+        <span class="bento-num">04 · MULTI-SIMULATOR INTEROP</span>
+        <h3>Round-Trip Verified Exporters</h3>
+        <p>Direct export from <code>FieldIR</code> to OpenUSD, ROS2/Nav2, MuJoCo, 16-bit PNG, and Wavefront OBJ.</p>
+      </div>
+      <div class="bento-card">
+        <span class="bento-num">05 · DYNAMIC T0→T1</span>
+        <h3>World Mutations &amp; Tasks 01–03</h3>
+        <p>Inject fallen-log or rockfall T1 variants on bit-exact terrain with 6-DoF trajectories &amp; slip rollouts.</p>
+      </div>
+      <div class="bento-card">
+        <span class="bento-num">06 · REPRODUCIBLE SUITE</span>
+        <h3>Empirical Benchmarks (E1–E4)</h3>
+        <p>Bit-exact seed determinism, 9.98× less DEM striation, and 50/50 multi-difficulty traversability on CPU.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6-Step Agentic Pipeline Scrollytelling + 5-Mode Interactive Comparison Slider -->
+<section class="section alt" id="method">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Agentic Scene Compiler</p>
+    <h2>From real topography to simulation-ready wild worlds.</h2>
+    <p class="lead">Six compilation stages from 1 m LiDAR priors to dual-layer OpenUSD and T0→T1 mutations.</p>
+  </div>
+
+  <div class="wrap scrolly">
+    <div class="scrolly-media">
+      <div class="stage" id="stage">
+        <img class="stage-slide on" data-step="1" src="media/img/pipeline/stage1_topo_contours.webp" alt="Step 1: Open DEM retrieval resampled to 0.10 m with hillshaded elevation contours">
+        <img class="stage-slide" data-step="2" src="media/img/pipeline/stage2_kinodynamic_cost.webp" alt="Step 2: Agentic planning and 2.5D kinodynamic traversability cost field">
+        <img class="stage-slide light-plate" data-step="3" src="media/img/pipeline/clearance_pass.webp" alt="Step 3: Multi-branch trail carving and swept-corridor robot clearance solver">
+        <img class="stage-slide" data-step="4" src="media/img/pipeline/stage3_field_envelopes.webp" alt="Step 4: 3D field envelopes separating rigid geological colliders from zero-collision vegetation">
+        <img class="stage-slide" data-step="5" src="media/img/pipeline/stage4_full_pbr_t0.webp" alt="Step 5: Dual-layer PBR and Fake-Depth OpenUSD scene compiled for Isaac Sim and PhysX">
+        <img class="stage-slide" data-step="6" src="media/img/pipeline/stage5_t1_mutated.webp" alt="Step 6: 3-Gate verification and dynamic T0 to T1 world mutation injecting a fallen log">
+      </div>
+      <div class="stage-bar">
+        <p class="stage-caption" id="stage-caption" aria-live="polite"></p>
+        <div class="stage-dots" id="stage-dots" aria-label="Pipeline step selector"></div>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li class="step active" data-step="1">
+        <div class="step-top">
+          <h3>Open DEM retrieval &amp; 0.10 m priors</h3>
+          <span class="badge brand">0.10 m Grid</span>
+        </div>
+        <p>Order-3 cubic resampling lifts 1 m LiDAR DEMs to 0.10 m metric elevation, slope, and contour priors.</p>
+      </li>
+      <li class="step" data-step="2">
+        <div class="step-top">
+          <h3>Agentic WorldPlan &amp; kinodynamic cost</h3>
+          <span class="badge brand">2.5D Cost Field</span>
+        </div>
+        <p>Place multi-zone POIs and compute 2.5D kinodynamic costs respecting robot grade and cross-slope limits.</p>
+      </li>
+      <li class="step" data-step="3">
+        <div class="step-top">
+          <h3>Trail carving &amp; clearance solving</h3>
+          <span class="badge open">Swept Corridor</span>
+        </div>
+        <p>Carve <code>CubicSpline</code> trails with <code>smin</code> junctions and sweep-audit every rigid obstacle above step-over height.</p>
+      </li>
+      <li class="step" data-step="4">
+        <div class="step-top">
+          <h3>3D field envelopes &amp; geology synthesis</h3>
+          <span class="badge brand">1:1 Metric</span>
+        </div>
+        <p>Synthesize boulders, Voronoi bedrock, step-over rocks, logs, field structures, and 3D semantic envelopes at 1:1 scale.</p>
+      </li>
+      <li class="step" data-step="5">
+        <div class="step-top">
+          <h3>Dual-layer PBR &amp; Fake-Depth OpenUSD</h3>
+          <span class="badge open">Isaac Sim USD</span>
+        </div>
+        <p>Separate PhysX 5 colliders and terrain friction subsets (<code>μ = 0.18–0.80</code>) under <code>/World/Physics/*</code> from PBR &amp; zero-collision foliage under <code>/World/Visual/*</code>.</p>
+      </li>
+      <li class="step" data-step="6">
+        <div class="step-top">
+          <h3>3+1 Gate verification &amp; T0→T1 fork</h3>
+          <span class="badge open">3+1 Gates</span>
+        </div>
+        <p>Verify reachability, craft rules, clearance, and Cycles 5-view visuals—then fork mutated T1 worlds cleanly.</p>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Interactive 5-mode pixel-aligned comparison slider (starts on Fake-Depth!) -->
+  <div class="wrap compare-wrap">
+    <div class="compare-modes" id="compare-modes" role="group" aria-label="Comparison pairs">
+      <button type="button" data-mode="fakedepth" aria-pressed="true">Fake-Depth RGB ↔ PhysX Colliders</button>
+      <button type="button" data-mode="envelopes" aria-pressed="false">Envelopes ↔ Photoreal T0</button>
+      <button type="button" data-mode="contours" aria-pressed="false">DEM Contours ↔ Photoreal T0</button>
+      <button type="button" data-mode="clearance" aria-pressed="false">Clearance Reject ↔ Verified</button>
+      <button type="button" data-mode="mutation" aria-pressed="false">Nominal T0 ↔ Mutated T1</button>
+    </div>
+
+    <figure class="compare" id="compare-slider">
+      <div class="compare-frame cover-img">
+        <img id="cmp-after" src="media/img/pipeline/fakedepth_collision.webp" alt="PhysX Rigid Colliders Only">
+        <div class="compare-before">
+          <img id="cmp-before" src="media/img/pipeline/fakedepth_rgb.webp" alt="RGB Fake-Depth Tall Grass">
+        </div>
+        <div class="compare-handle" aria-hidden="true"></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after layers">
+        <span class="compare-label l" id="cmp-label-l">RGB · Fake-Depth Tall Grass</span>
+        <span class="compare-label r" id="cmp-label-r">PhysX · Rigid Colliders Only</span>
+      </div>
+      <figcaption id="cmp-caption">0 px chassis offset: visual foliage vanishes while rigid terrain, embedded rocks, and trunks stay in PhysX.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Dual-Layer Physics, Verification & Comparison -->
+<section class="section" id="architecture">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Physics &amp; Verification</p>
+    <h2>Dual-layer physics, replay-verified.</h2>
+    <p class="lead">Visual realism without corrupting robot contact. Rigid PhysX geometry stays strictly isolated from Fake-Depth foliage.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="arch-grid">
+      <div class="card">
+        <div class="card-head">
+          <h3><code>/World/Physics/*</code> — Rigid Colliders</h3>
+          <span class="badge brand">PhysX 5 · Friction</span>
+        </div>
+        <p>Metric Z-up triangle colliders (<code>metersPerUnit = 1.0</code>) with per-surface friction subsets (<code>μ = 0.18–0.80</code>).</p>
+        <ul>
+          <li><code>/World/Physics/Terrain</code> <span>— 0.10 m carved DEM, friction subsets &amp; mud ruts</span></li>
+          <li><code>/World/Physics/Obstacles/*</code> <span>— Boulders, bedrock, step-over rocks, logs &amp; structures</span></li>
+          <li><code>/World/Physics/RigidInstances/*</code> <span>— Corridor-verified rigid tree trunks</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3><code>/World/Visual/*</code> — Fake-Depth Ecology</h3>
+          <span class="badge open">Zero Physics Leak</span>
+        </div>
+        <p>Grass, shrubs, pebbles, and canopies via <code>UsdGeom.PointInstancer</code>—dense RGB-D clutter with zero collision.</p>
+        <ul>
+          <li><code>/World/Visual/Canopy/*</code> <span>— Non-colliding 5-whorl conifer crowns</span></li>
+          <li><code>/World/Visual/Ecology/*</code> <span>— Zero-collision shrubs, grass, pebbles &amp; twigs</span></li>
+          <li><code>verify_usd()</code> <span>— Audits stage for zero collider leakage &amp; 0 external refs</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gates-grid" aria-label="Verification gates">
+      <div class="gate">
+        <span class="gate-code">GATE 01</span>
+        <h4>2.5D A* Reachability</h4>
+        <p>8-connected directional-grade and cross-slope A* reachability.</p>
+      </div>
+      <div class="gate">
+        <span class="gate-code">GATE 02</span>
+        <h4>Realism Craft Audit</h4>
+        <p>Multi-branch hierarchy, staggered Y-forks, and junction sightlines.</p>
+      </div>
+      <div class="gate">
+        <span class="gate-code">GATE 03</span>
+        <h4>Geometry, Clearance &amp; USD</h4>
+        <p>Grid finiteness, junction Z-steps (≤ 0.15 m), corridor clearance, and USD isolation.</p>
+      </div>
+      <div class="gate">
+        <span class="gate-code">GATE 04</span>
+        <h4>Cycles 5-View Visual Audit</h4>
+        <p>5 canonical Cycles views across 4 weather presets for exposure and chroma.</p>
+      </div>
+    </div>
+
+    <!-- Live FieldIR Diagnostic Proof Strip -->
+    <div class="proof-block">
+      <div class="proof-head">
+        <div>
+          <span class="badge open">FieldIR Cartographic Diagnostics</span>
+          <h3 style="margin-top: 10px;">Terrain priors, BEV layout &amp; clearance audit</h3>
+          <p>Structured <code>FieldIR</code> grids paired with contour, BEV, and swept-corridor diagnostic plates.</p>
+        </div>
+        <a class="btn" href="#quickstart">Try the CLI</a>
+      </div>
+      <div class="proof-grid">
+        <figure class="proof-card" data-lightbox data-full="media/img/v01_outputs/v01_contour_map.webp" data-caption="FieldIR Diagnostic · Hillshaded 0.10 m cubic-spline contour prior from dem_01_alpine_ridge.">
+          <img src="media/img/v01_outputs/v01_contour_map_thumb.webp" alt="Hillshaded terrain prior with major and minor elevation contours">
+          <figcaption>
+            <strong>contour_map.png</strong>
+            <span>0.10 m cubic-spline prior · 11.29 m relief</span>
+          </figcaption>
+        </figure>
+        <figure class="proof-card" data-lightbox data-full="media/img/v01_outputs/v01_bev_overview.webp" data-caption="FieldIR Diagnostic · Cartographic BEV overview showing carved trail network, POI zones, boulders, bedrock, and trees.">
+          <img src="media/img/v01_outputs/v01_bev_overview_thumb.webp" alt="Cartographic BEV overview with carved trails, zones, rocks, and trees">
+          <figcaption>
+            <strong>bev_overview.png</strong>
+            <span>4 CubicSpline routes · 266 procedural rocks</span>
+          </figcaption>
+        </figure>
+        <figure class="proof-card" data-lightbox data-full="media/img/v01_outputs/v01_clearance_overlay.webp" data-caption="FieldIR Diagnostic · Swept-corridor robot clearance audit verifying every rigid obstacle above step-over height.">
+          <img src="media/img/v01_outputs/v01_clearance_overlay_thumb.webp" alt="Swept robot corridor clearance envelope and rock classification overlay">
+          <figcaption>
+            <strong>clearance_overlay.png</strong>
+            <span>148 rigid verified · 0.003 m max junction jump</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <h3 class="sub-heading center">How LumiField compares</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Outdoor / Scene Approach</th>
+            <th>Terrain Source</th>
+            <th class="c">Metric Z-Up</th>
+            <th class="c">Multi-Embodiment</th>
+            <th class="c">Fake-Depth USD</th>
+            <th class="c">Dynamic Hazards</th>
+            <th class="c">T0→T1 Mutation</th>
+            <th>Scale &amp; Readiness</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Procedural Noise Heightfields</td>
+            <td>Perlin / fractal</td>
+            <td class="c y">✓</td>
+            <td class="c p">◐</td>
+            <td class="c n">✗</td>
+            <td class="c n">✗</td>
+            <td class="c n">✗</td>
+            <td>Simple locomotion benches</td>
+          </tr>
+          <tr>
+            <td>Game-Engine / Artist Biomes</td>
+            <td>Manual sculpt</td>
+            <td class="c p">◐</td>
+            <td class="c n">✗</td>
+            <td class="c n">✗</td>
+            <td class="c p">◐</td>
+            <td class="c n">✗</td>
+            <td>Manual QA, limited scale</td>
+          </tr>
+          <tr>
+            <td>Indoor Embodied Generators</td>
+            <td>Floor plans</td>
+            <td class="c y">✓</td>
+            <td class="c y">✓</td>
+            <td class="c n">✗</td>
+            <td class="c n">✗</td>
+            <td class="c n">✗</td>
+            <td>Whole-home indoor only</td>
+          </tr>
+          <tr class="ours">
+            <td>LumiField (Ours)</td>
+            <td>Real 1 m USGS DEM</td>
+            <td class="c y">✓</td>
+            <td class="c y">✓</td>
+            <td class="c y">✓</td>
+            <td class="c y">✓</td>
+            <td class="c y">✓</td>
+            <td>OpenUSD · Isaac Sim · Nav2 · MuJoCo</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="table-notes">✓ supported · ◐ partial · ✗ not supported.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Tabbed Gallery + Lightbox -->
+<section class="section alt" id="gallery">
+  <div class="wrap">
+    <div class="center">
+      <p class="eyebrow">Gallery</p>
+      <h2>One agentic pipeline, nine photoreal biomes.</h2>
+      <p class="lead" style="max-width: 680px; margin: 0 auto;">Nine biomes, extreme hazards, 1:1 metric assets, and FieldIR diagnostics.</p>
+
+      <div class="tabs" id="gallery-tabs" role="tablist" aria-label="Gallery categories">
+        <button role="tab" type="button" aria-selected="true" data-tab="biomes">Biomes (9)</button>
+        <button role="tab" type="button" aria-selected="false" data-tab="hazards">Hazards &amp; Weather (6)</button>
+        <button role="tab" type="button" aria-selected="false" data-tab="assets">1:1 Metric Assets (7)</button>
+        <button role="tab" type="button" aria-selected="false" data-tab="v01">Diagnostics (6)</button>
+      </div>
+    </div>
+
+    <div class="filters" id="biome-filters" role="group" aria-label="Biome view">
+      <button type="button" data-view="slabs" aria-pressed="true">Isometric Slabs</button>
+      <button type="button" data-view="vistas" aria-pressed="false">Field Vistas</button>
+      <button type="button" data-view="dems" aria-pressed="false">1 m DEM Contours</button>
+    </div>
+
+    <div class="gallery" id="gallery-grid" aria-live="polite"></div>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Full-resolution image viewer">
+    <button class="lb-close" type="button" aria-label="Close">×</button>
+    <img alt="">
+    <p class="lb-caption"></p>
+  </dialog>
+</section>
+
+<!-- Built for Wild Robot Tasks & Training: Embodiments, Closed-Loop Tasks, Extreme Hazards -->
+<section class="section" id="robots">
+  <div class="wrap narrow center">
+    <p class="eyebrow">Multi-Embodiment &amp; Wild Tasks</p>
+    <h2>Built for wild robot tasks &amp; training.</h2>
+    <p class="lead">Locomotion, aerial recon, T0→T1 replanning, mobile manipulation, and extreme hazards.</p>
+  </div>
+
+  <div class="wrap">
+    <!-- 5+1 Cross-Embodiment Live Lineup -->
+    <div class="robots-grid">
+      <figure class="robot-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/woodland_chase.webp" data-src="media/video/loop_woodland_chase.mp4" aria-label="Wheeled-legged robot running on alpine pine trail"></video>
+          <span class="robot-chip">50 Hz RL · TRAIL</span>
+        </div>
+        <figcaption>
+          <strong>Wheeled-Legged</strong>
+          <span>Alpine pine trail · Fake-Depth grass &amp; 10 cm embedded rocks</span>
+        </figcaption>
+      </figure>
+
+      <figure class="robot-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/go2_snow.webp" data-src="media/video/loop_go2_snow.mp4" aria-label="Unitree Go2 quadruped running on alpine snowline"></video>
+          <span class="robot-chip">QUADRUPED · SNOW</span>
+        </div>
+        <figcaption>
+          <strong>Unitree Go2</strong>
+          <span>Highland snowline · Closed-loop heightfield locomotion</span>
+        </figcaption>
+      </figure>
+
+      <figure class="robot-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/m20_desert.webp" data-src="media/video/loop_m20_desert.mp4" aria-label="DEEPRobotics M20 traversing redrock canyon"></video>
+          <span class="robot-chip">WHEELED-LEGGED · ARID</span>
+        </div>
+        <figcaption>
+          <strong>DEEPRobotics M20</strong>
+          <span>Redrock canyon · Steep arid scree &amp; bedrock outcrops</span>
+        </figcaption>
+      </figure>
+
+      <figure class="robot-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/g1_wetland.webp" data-src="media/video/loop_g1_wetland.mp4" aria-label="Unitree G1 humanoid traversing wetland river bench"></video>
+          <span class="robot-chip">HUMANOID · WETLAND</span>
+        </div>
+        <figcaption>
+          <strong>Unitree G1</strong>
+          <span>River &amp; wetland · Bipedal traversal on low-friction terrain</span>
+        </figcaption>
+      </figure>
+
+      <figure class="robot-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/matrice100.webp" data-src="media/video/loop_matrice100.mp4" aria-label="DJI Matrice 100 aerial reconnaissance over forest trail"></video>
+          <span class="robot-chip">AERIAL · RECON</span>
+        </div>
+        <figcaption>
+          <strong>DJI Matrice 100</strong>
+          <span>Aerial recon · Global Hint Map scouting over forested ridges</span>
+        </figcaption>
+      </figure>
+
+      <figure class="robot-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/task03_manip.webp" data-src="media/video/loop_task03_manip.mp4" aria-label="Mobile manipulator grasping and placing red field supply box"></video>
+          <span class="robot-chip alert">5-DIGIT PHYSX GRASP</span>
+        </div>
+        <figcaption>
+          <strong>Mobile Manipulator</strong>
+          <span>Unassisted 5-digit grasp (+0.28 m lift) &amp; stone-pad placement</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Closed-Loop Wild Tasks -->
+    <div class="tasks-subhead">
+      <div>
+        <h3>Closed-Loop Wild Robotics Tasks</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 14.5px;">End-to-end locomotion, T0→T1 obstacle replanning, and outdoor mobile manipulation.</p>
+      </div>
+      <span class="badge open">Tasks 01–03</span>
+    </div>
+
+    <div class="tasks-grid">
+      <figure class="task-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/task01_allterrain.webp" data-src="media/video/loop_task01_allterrain.mp4" aria-label="Task 01 all-terrain locomotion through Fake-Depth grass and embedded rocks"></video>
+          <span class="robot-chip">TASK 01 · 50 Hz RL</span>
+        </div>
+        <figcaption>
+          <strong>All-Terrain Locomotion &amp; Onboard RGB-D</strong>
+          <p>Fake-Depth tall grass and 10 cm embedded trail rocks with onboard depth perception.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="task-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/task02_vln.webp" data-src="media/video/loop_task02_vln.mp4" aria-label="Task 02 multi-branch VLN and T0 to T1 obstacle replanning"></video>
+          <span class="robot-chip">TASK 02 · T0→T1 REPLAN</span>
+        </div>
+        <figcaption>
+          <strong>Aerial Recon &amp; T0→T1 Replanning</strong>
+          <p>Global 2.5D A* hints paired with online detour replanning around T1 fallen logs.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="task-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/task03_manip.webp" data-src="media/video/loop_task03_manip.mp4" aria-label="Task 03 wild navigation and mobile manipulation"></video>
+          <span class="robot-chip">TASK 03 · NAV + GRASP</span>
+        </div>
+        <figcaption>
+          <strong>Wild Navigation + Mobile Manipulation</strong>
+          <p>Approach on sloped clearing, unassisted 5-digit grasp (0.36 × 0.26 × 0.22 m box), and stone-pad placement.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Extreme Field Hazards Triptych (Task 04) -->
+    <div class="tasks-subhead">
+      <div>
+        <h3>Extreme Field Hazards</h3>
+        <p style="margin: 0; color: var(--muted); font-size: 14.5px;">Flooded puddles, deep mud sinkage, and active rockfall cascades.</p>
+      </div>
+      <span class="badge brand">Task 04 · Extreme Hazards</span>
+    </div>
+
+    <div class="tasks-grid">
+      <figure class="task-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/hazard_puddle.webp" data-src="media/video/loop_hazard_puddle.mp4" aria-label="Robot traversing flooded puddle with FLIP water splash"></video>
+          <span class="robot-chip alert">17.2 cm FLIP WATER</span>
+        </div>
+        <figcaption>
+          <strong>Flooded Pothole &amp; Splash</strong>
+          <p>Dynamic water splash, wheel hydro-drag, and reflective trail depressions.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="task-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/hazard_mud.webp" data-src="media/video/loop_hazard_mud.mp4" aria-label="Robot traversing deep mud mire with wheel sinkage"></video>
+          <span class="robot-chip alert">8.6 cm SINK · +342%</span>
+        </div>
+        <figcaption>
+          <strong>Deep Mud Mire &amp; Terramechanics</strong>
+          <p>Deformable mud ruts (<code>μ = 0.18–0.80</code>) with 8.6 cm sinkage and +342% peak torque.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="task-card">
+        <div class="robot-media">
+          <video muted loop playsinline preload="none" poster="media/img/posters/hazard_landslide.webp" data-src="media/video/loop_hazard_landslide.mp4" aria-label="Active rockfall cascade down 43 degree cliff"></video>
+          <span class="robot-chip alert">28 BOULDERS · 32.1 N·s</span>
+        </div>
+        <figcaption>
+          <strong>Active Rockfall (43° Cliff)</strong>
+          <p>28 rigid boulders cascading down a 43° slope delivering 32.1 N·s peak impulse.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Quickstart & BibTeX -->
+<section class="section alt" id="quickstart">
+  <div class="wrap narrow">
+    <div class="center">
+      <p class="eyebrow">Quickstart</p>
+      <h2>Build your first outdoor world in 30 seconds.</h2>
+      <p class="lead">Python &ge; 3.10 for metric DEM worlds, <code>FieldIR</code> diagnostics, and dual-layer OpenUSD.</p>
+
+      <div class="code-tabs" id="code-tabs" role="tablist" aria-label="Quickstart code views">
+        <button role="tab" type="button" aria-selected="true" data-panel="cli">CLI Quickstart</button>
+        <button role="tab" type="button" aria-selected="false" data-panel="python">Python API</button>
+        <button role="tab" type="button" aria-selected="false" data-panel="fieldir">FieldIR &amp; USD Output</button>
+      </div>
+    </div>
+
+    <div class="code-box" data-code-panel="cli">
+      <button class="copy" type="button" data-copy="code-cli">Copy</button>
+<pre id="code-cli"># Install LumiField (Python &gt;= 3.10)
+git clone https://github.com/Lumisition-Robotics-Limited/LumiField.git
+cd LumiField
+pip install .
+# pip install ".[usd,agent]"   # optional OpenUSD &amp; LLM extras
+
+# 1. Agentic scene compiler (3-Gate Critic + T0→T1 + Nav2/MuJoCo)
+lumifield agent \
+  "Alpine ridge trail network with 3 branches for quadruped Go2, medium difficulty" \
+  -o ./out/agent_alpine --strict-craft --export nav2,mujoco,heightmap16 \
+  --mutate-t1 fallen_log_blockage
+
+# 2. Launch 30-Tool MCP server (with live Isaac Sim RGBD/Semantic)
+lumifield mcp --work-dir ./out/mcp_session --auto-sim --square-size 64
+
+# 3. Deterministic build, USD audit &amp; E1–E4 benchmarks
+lumifield build --preset alpine_ridge --seed 20261208 -o ./out/alpine --usd
+lumifield verify ./out/alpine
+make reproduce</pre>
+    </div>
+
+    <div class="code-box" data-code-panel="python" hidden>
+      <button class="copy" type="button" data-copy="code-python">Copy</button>
+<pre id="code-python">from lumifield import AgentBudget, FieldIR, run_agent_workflow
+
+# 1. Compile, 3-gate critique, repair, export, and fork T0→T1 fallen-log blockage
+res = run_agent_workflow(
+    "Alpine ridge with 3 branches for quadruped Go2, medium difficulty",
+    "./out/py_agent",
+    budget=AgentBudget(max_rounds=4, strict_craft=True),
+    export_targets=["nav2", "heightmap16"],
+    mutate_t1_kind="fallen_log_blockage",
+)
+assert res.accepted, res.final_issues
+
+# 2. Downstream robotics runtime query API (O(1) height/normal/cost + 2.5D A*)
+ir = FieldIR.load("./out/py_agent/accepted")
+print(ir.query_point(48.0, 32.0))
+astar = ir.plan_path((4.0, 24.0), (92.0, 50.0))
+print("2.5D A* reachable:", astar.reachable, "length_m:", round(astar.length_m, 2))</pre>
+    </div>
+
+    <div class="code-box" data-code-panel="fieldir" hidden>
+      <button class="copy" type="button" data-copy="code-fieldir">Copy</button>
+<pre id="code-fieldir">out/alpine/
+├── scene.npz               # Float32/int32 arrays (allow_pickle=False): grids, hydrology, PBR
+├── world_plan.json         # Declarative WorldPlan routes, POIs, obstacles &amp; robot envelope
+├── routes.json             # Sampled trail geometry, slopes, junctions &amp; clearance events
+├── report.json             # Structured verification report across geometry, routes &amp; USD
+├── contour_map.png         # Hillshaded terrain prior with major/minor elevation contours
+├── bev_overview.png        # Top-down cartographic BEV with trail corridor, rocks &amp; trees
+├── clearance_overlay.png   # Swept robot corridor envelope &amp; rock clearance audit
+├── isaac_sim_manifest.json # Stage summary &amp; camera anchors for NVIDIA Isaac Sim 5.1
+└── scene.usdc              # Dual-layer OpenUSD (/World/Physics/* || /World/Visual/*, 0 external refs)</pre>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cite">
+  <div class="wrap narrow">
+    <h2 class="center">Citation</h2>
+    <p class="center" style="color: var(--muted); font-size: 15px; margin-bottom: 24px;">If you use LumiField in your robotics research or simulation pipeline, please cite:</p>
+    <div class="code-box" style="margin-top: 0;">
+      <button class="copy" type="button" data-copy="bibtex-text">Copy</button>
+<pre id="bibtex-text">@software{lumisition2026lumifield,
+  title   = {LumiField: DEM-First Agentic Procedural Outdoor Worlds and
+             Dual-Layer OpenUSD Scene Compiler for Embodied Robotics},
+  author  = {{Lumisition Robotics}},
+  year    = {2026},
+  version = {0.2.0},
+  url     = {https://github.com/Lumisition-Robotics-Limited/LumiField}
+}</pre>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="lab" href="https://github.com/Lumisition-Robotics-Limited">
+      <img src="assets/brand/lumisition_logo.webp" width="800" height="125" alt="Lumisition Robotics">
+    </a>
+    <p>&copy; 2026 Lumisition Robotics · Bundled DEMs derived from Public Domain USGS 3DEP LiDAR.</p>
+    <div class="footer-links">
+      <a href="zh.html" lang="zh-CN">中文版</a>
+      <a href="https://github.com/Lumisition-Robotics-Limited/LumiField" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/Lumisition-Robotics-Limited/LumiField/blob/main/NOTICE.md" target="_blank" rel="noopener">Data Notice</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="media/manifest.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

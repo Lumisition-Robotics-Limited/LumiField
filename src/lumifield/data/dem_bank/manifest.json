@@ -1,0 +1,114 @@
+{
+  "schema_version": "0.1",
+  "source_license": "Public Domain (USGS 3DEP 1m DEM, geo-anonymized)",
+  "patches": [
+    {
+      "dem_id": "dem_01_alpine_ridge",
+      "file": "dem_01_alpine_ridge.npz",
+      "biome_tags": [
+        "alpine",
+        "mountain",
+        "ridge",
+        "woodland"
+      ],
+      "width_m": 96.0,
+      "height_m": 64.0,
+      "spacing_m": 1.0,
+      "stats": {
+        "z_min_m": 0.0,
+        "z_max_m": 11.2871,
+        "relief_m": 11.2871,
+        "slope_p50_deg": 4.5574,
+        "slope_p90_deg": 13.7262,
+        "slope_max_deg": 25.0726
+      },
+      "source_license": "Public Domain (USGS 3DEP 1m DEM, geo-anonymized)"
+    },
+    {
+      "dem_id": "dem_02_valley_slope",
+      "file": "dem_02_valley_slope.npz",
+      "biome_tags": [
+        "woodland",
+        "valley",
+        "slope"
+      ],
+      "width_m": 96.0,
+      "height_m": 64.0,
+      "spacing_m": 1.0,
+      "stats": {
+        "z_min_m": 0.0,
+        "z_max_m": 15.877,
+        "relief_m": 15.877,
+        "slope_p50_deg": 8.6153,
+        "slope_p90_deg": 11.2779,
+        "slope_max_deg": 16.5525
+      },
+      "source_license": "Public Domain (USGS 3DEP 1m DEM, geo-anonymized)"
+    },
+    {
+      "dem_id": "dem_03_glacial_basin",
+      "file": "dem_03_glacial_basin.npz",
+      "biome_tags": [
+        "alpine",
+        "basin",
+        "moraine"
+      ],
+      "width_m": 96.0,
+      "height_m": 64.0,
+      "spacing_m": 1.0,
+      "stats": {
+        "z_min_m": 0.0,
+        "z_max_m": 19.6848,
+        "relief_m": 19.6848,
+        "slope_p50_deg": 14.6264,
+        "slope_p90_deg": 25.2221,
+        "slope_max_deg": 43.7607
+      },
+      "source_license": "Public Domain (USGS 3DEP 1m DEM, geo-anonymized)"
+    },
+    {
+      "dem_id": "dem_04_river_bench",
+      "file": "dem_04_river_bench.npz",
+      "biome_tags": [
+        "river",
+        "wetland",
+        "bench",
+        "valley"
+      ],
+      "width_m": 96.0,
+      "height_m": 64.0,
+      "spacing_m": 1.0,
+      "stats": {
+        "z_min_m": 0.0,
+        "z_max_m": 4.7441,
+        "relief_m": 4.7441,
+        "slope_p50_deg": 3.5903,
+        "slope_p90_deg": 6.2796,
+        "slope_max_deg": 16.6265
+      },
+      "source_license": "Public Domain (USGS 3DEP 1m DEM, geo-anonymized)"
+    },
+    {
+      "dem_id": "dem_05_scree_gully",
+      "file": "dem_05_scree_gully.npz",
+      "biome_tags": [
+        "scree",
+        "gully",
+        "steep",
+        "mountain"
+      ],
+      "width_m": 96.0,
+      "height_m": 64.0,
+      "spacing_m": 1.0,
+      "stats": {
+        "z_min_m": 0.0,
+        "z_max_m": 26.4331,
+        "relief_m": 26.4331,
+        "slope_p50_deg": 19.8188,
+        "slope_p90_deg": 34.39,
+        "slope_max_deg": 51.1109
+      },
+      "source_license": "Public Domain (USGS 3DEP 1m DEM, geo-anonymized)"
+    }
+  ]
+}

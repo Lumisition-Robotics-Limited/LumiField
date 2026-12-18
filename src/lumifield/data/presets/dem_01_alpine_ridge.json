@@ -1,0 +1,137 @@
+{
+  "plan_id": "dem_01_alpine_ridge",
+  "dem_id": "dem_01_alpine_ridge",
+  "biome": "alpine",
+  "width_m": 96.0,
+  "height_m": 64.0,
+  "spacing_m": 0.1,
+  "micro_relief_m": 0.08,
+  "embodiment": {
+    "footprint_width_m": 0.65,
+    "footprint_length_m": 0.96,
+    "max_grade_deg": 22.0,
+    "max_cross_slope_deg": 15.0,
+    "step_over_height_m": 0.15,
+    "clearance_margin_m": 0.15
+  },
+  "routes": [
+    {
+      "name": "Main",
+      "label": "Main Ridge Trail",
+      "tier": "primary",
+      "control_points_xy": [
+        [4.0, 24.0],
+        [18.0, 28.0],
+        [34.0, 32.0],
+        [50.0, 35.0],
+        [64.0, 37.0],
+        [78.0, 44.0],
+        [92.0, 50.0]
+      ],
+      "half_width_m": 1.15,
+      "width_profile": [
+        [0.0, 1.05],
+        [0.35, 1.18],
+        [0.52, 1.32],
+        [0.75, 1.12],
+        [1.0, 1.02]
+      ],
+      "wear": 0.88,
+      "bench_flatten": 0.72,
+      "is_loop": false
+    },
+    {
+      "name": "LoopSE",
+      "label": "Southeast Bench Loop",
+      "tier": "secondary",
+      "control_points_xy": [
+        [50.0, 35.0],
+        [56.0, 26.0],
+        [64.0, 17.0],
+        [74.0, 16.0],
+        [78.0, 25.0],
+        [72.0, 33.0],
+        [64.0, 37.0]
+      ],
+      "half_width_m": 0.95,
+      "width_profile": null,
+      "wear": 0.72,
+      "bench_flatten": 0.72,
+      "is_loop": false
+    },
+    {
+      "name": "ForkNW",
+      "label": "Northwest Plateau Fork",
+      "tier": "secondary",
+      "control_points_xy": [
+        [50.0, 35.0],
+        [44.0, 44.0],
+        [34.0, 52.0],
+        [20.0, 56.0],
+        [8.0, 58.0]
+      ],
+      "half_width_m": 0.92,
+      "width_profile": null,
+      "wear": 0.7,
+      "bench_flatten": 0.65,
+      "is_loop": false
+    },
+    {
+      "name": "ForkWest",
+      "label": "Southwest Clearing Spur",
+      "tier": "spur",
+      "control_points_xy": [
+        [34.0, 32.0],
+        [28.0, 22.0],
+        [20.0, 14.0],
+        [10.0, 10.0]
+      ],
+      "half_width_m": 0.88,
+      "width_profile": null,
+      "wear": 0.65,
+      "bench_flatten": 0.6,
+      "is_loop": false
+    }
+  ],
+  "zones": [
+    {
+      "name": "CampClearing",
+      "kind": "clearing",
+      "center_xy": [22.0, 44.0],
+      "radius_m": 4.5,
+      "flatten_strength": 0.65
+    },
+    {
+      "name": "RidgePass",
+      "kind": "pass",
+      "center_xy": [50.0, 35.0],
+      "radius_m": 3.5,
+      "flatten_strength": 0.4
+    },
+    {
+      "name": "BenchOverlook",
+      "kind": "overlook",
+      "center_xy": [74.0, 16.0],
+      "radius_m": 3.2,
+      "flatten_strength": 0.45
+    }
+  ],
+  "obstacles": {
+    "rock_density": 1.0,
+    "cluster_count": 8,
+    "bedrock_sheets": 2,
+    "root_complexes": 8,
+    "fallen_logs": 6,
+    "tree_count": 120,
+    "shrub_count": 180,
+    "tussock_count": 600,
+    "pebble_count": 1200,
+    "twig_count": 800,
+    "include_snow_caps": true,
+    "include_ice_patches": false
+  },
+  "metadata": {
+    "preset_role": "hero_alpine_reference",
+    "description": "Four-branch subalpine ridge network with main spine, southeast bench loop, northwest plateau fork, and southwest spur."
+  }
+}

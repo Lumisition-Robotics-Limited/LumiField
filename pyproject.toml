@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lumifield"
+version = "0.2.0"
+description = "Open-source DEM-first agentic procedural outdoor scene compiler, 2.5D kinodynamic router, simulator interop, and dual-layer OpenUSD framework for embodied robotics."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Lumisition Robotics" }]
+keywords = [
+    "embodied-robotics",
+    "procedural-terrain",
+    "openusd",
+    "isaac-sim",
+    "digital-elevation-model",
+    "agentic-workflow",
+    "mcp",
+    "simulation",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "Pillow>=9.5",
+    "matplotlib>=3.6",
+    "PyYAML>=6.0",
+]
+
+[project.urls]
+Homepage = "https://lumisition-robotics-limited.github.io/LumiField/"
+Repository = "https://github.com/Lumisition-Robotics-Limited/LumiField"
+Issues = "https://github.com/Lumisition-Robotics-Limited/LumiField/issues"
+
+[project.optional-dependencies]
+usd = ["usd-core>=24.8"]
+geotiff = ["rasterio>=1.3"]
+agent = ["requests>=2.28", "jsonschema>=4.18"]
+mujoco = ["mujoco>=3.1"]
+dev = ["pytest>=7.4", "requests>=2.28", "jsonschema>=4.18"]
+
+[project.scripts]
+lumifield = "lumifield.cli:main"
+
+[project.entry-points."lumifield.exporters"]
+nav2 = "lumifield.interop.nav2:Nav2OccupancyExporter"
+mujoco = "lumifield.interop.mujoco:MuJoCoExporter"
+heightmap16 = "lumifield.interop.heightmap:Heightmap16Exporter"
+obj = "lumifield.interop.mesh_io:WavefrontObjExporter"
+usd = "lumifield.interop.usd_adapter:OpenUsdExporter"
+
+[project.entry-points."lumifield.steps"]
+agent_compile = "lumifield.workflow.steps:step_agent_compile"
+build_batch = "lumifield.workflow.steps:step_build_batch"
+critique = "lumifield.workflow.steps:step_critique"
+mutate_t1 = "lumifield.workflow.steps:step_mutate_t1"
+export = "lumifield.workflow.steps:step_export"
+dataset_index = "lumifield.workflow.steps:step_dataset_index"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lumifield = [
+    "data/dem_bank/*.npz",
+    "data/dem_bank/*.json",
+    "data/presets/*.json",
+    "data/skill/*.md",
+    "data/skill/references/*.md",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

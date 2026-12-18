@@ -1,0 +1,122 @@
+{
+  "plan_id": "dem_05_scree_gully",
+  "dem_id": "dem_05_scree_gully",
+  "biome": "scree",
+  "width_m": 96.0,
+  "height_m": 64.0,
+  "spacing_m": 0.1,
+  "micro_relief_m": 0.08,
+  "embodiment": {
+    "footprint_width_m": 0.65,
+    "footprint_length_m": 0.96,
+    "max_grade_deg": 26.0,
+    "max_cross_slope_deg": 18.0,
+    "step_over_height_m": 0.15,
+    "clearance_margin_m": 0.15
+  },
+  "routes": [
+    {
+      "name": "Main",
+      "label": "Gully Floor Trail",
+      "tier": "primary",
+      "control_points_xy": [
+        [4.0, 53.0],
+        [16.0, 54.0],
+        [28.0, 56.0],
+        [38.0, 58.0],
+        [48.0, 60.0]
+      ],
+      "half_width_m": 1.0,
+      "width_profile": null,
+      "wear": 0.8,
+      "bench_flatten": 0.8,
+      "is_loop": false
+    },
+    {
+      "name": "ApronFork",
+      "label": "West Scree Apron",
+      "tier": "secondary",
+      "control_points_xy": [
+        [16.0, 54.0],
+        [22.0, 47.0],
+        [26.0, 40.0],
+        [22.0, 32.0],
+        [18.0, 27.0]
+      ],
+      "half_width_m": 0.88,
+      "width_profile": null,
+      "wear": 0.65,
+      "bench_flatten": 0.82,
+      "is_loop": false
+    },
+    {
+      "name": "RidgeSpine",
+      "label": "East Talus Ridge",
+      "tier": "secondary",
+      "control_points_xy": [
+        [46.0, 29.0],
+        [52.0, 36.0],
+        [60.0, 44.0],
+        [70.0, 49.0],
+        [80.0, 53.0],
+        [88.0, 58.0]
+      ],
+      "half_width_m": 0.9,
+      "width_profile": null,
+      "wear": 0.68,
+      "bench_flatten": 0.85,
+      "is_loop": false
+    },
+    {
+      "name": "BenchSpur",
+      "label": "Southeast Scree Bench",
+      "tier": "spur",
+      "control_points_xy": [
+        [60.0, 44.0],
+        [68.0, 36.0],
+        [76.0, 28.0],
+        [86.0, 25.0],
+        [92.0, 22.0]
+      ],
+      "half_width_m": 0.85,
+      "width_profile": null,
+      "wear": 0.6,
+      "bench_flatten": 0.85,
+      "is_loop": false
+    }
+  ],
+  "zones": [
+    {
+      "name": "GullyFan",
+      "kind": "clearing",
+      "center_xy": [32.0, 57.0],
+      "radius_m": 3.8,
+      "flatten_strength": 0.6
+    },
+    {
+      "name": "RidgeSaddle",
+      "kind": "pass",
+      "center_xy": [70.0, 49.0],
+      "radius_m": 3.2,
+      "flatten_strength": 0.55
+    }
+  ],
+  "obstacles": {
+    "rock_density": 1.4,
+    "cluster_count": 10,
+    "bedrock_sheets": 3,
+    "root_complexes": 3,
+    "fallen_logs": 2,
+    "tree_count": 40,
+    "shrub_count": 90,
+    "tussock_count": 350,
+    "pebble_count": 2000,
+    "twig_count": 250,
+    "include_snow_caps": true,
+    "include_ice_patches": false
+  },
+  "metadata": {
+    "preset_role": "steep_scree_gully",
+    "description": "High-relief scree gully and talus ridge corridors routing along contour-hugging low-slope benches."
+  }
+}

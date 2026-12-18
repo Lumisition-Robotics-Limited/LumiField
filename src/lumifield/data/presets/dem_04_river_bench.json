@@ -1,0 +1,104 @@
+{
+  "plan_id": "dem_04_river_bench",
+  "dem_id": "dem_04_river_bench",
+  "biome": "river",
+  "width_m": 96.0,
+  "height_m": 64.0,
+  "spacing_m": 0.1,
+  "micro_relief_m": 0.05,
+  "embodiment": {
+    "footprint_width_m": 0.65,
+    "footprint_length_m": 0.96,
+    "max_grade_deg": 22.0,
+    "max_cross_slope_deg": 15.0,
+    "step_over_height_m": 0.15,
+    "clearance_margin_m": 0.15
+  },
+  "routes": [
+    {
+      "name": "Main",
+      "label": "River Bench Trail",
+      "tier": "primary",
+      "control_points_xy": [
+        [4.0, 34.0],
+        [22.0, 32.0],
+        [42.0, 30.0],
+        [62.0, 26.0],
+        [78.0, 22.0],
+        [92.0, 18.0]
+      ],
+      "half_width_m": 1.15,
+      "width_profile": null,
+      "wear": 0.85,
+      "bench_flatten": 0.65,
+      "is_loop": false
+    },
+    {
+      "name": "RiverLoop",
+      "label": "Floodplain Loop",
+      "tier": "secondary",
+      "control_points_xy": [
+        [42.0, 30.0],
+        [46.0, 18.0],
+        [58.0, 12.0],
+        [72.0, 13.0],
+        [78.0, 22.0]
+      ],
+      "half_width_m": 0.95,
+      "width_profile": null,
+      "wear": 0.7,
+      "bench_flatten": 0.6,
+      "is_loop": false
+    },
+    {
+      "name": "TerraceSpur",
+      "label": "North Terrace Spur",
+      "tier": "spur",
+      "control_points_xy": [
+        [62.0, 26.0],
+        [54.0, 38.0],
+        [40.0, 47.0],
+        [22.0, 52.0]
+      ],
+      "half_width_m": 0.9,
+      "width_profile": null,
+      "wear": 0.65,
+      "bench_flatten": 0.6,
+      "is_loop": false
+    }
+  ],
+  "zones": [
+    {
+      "name": "MeadowCamp",
+      "kind": "clearing",
+      "center_xy": [26.0, 48.0],
+      "radius_m": 4.5,
+      "flatten_strength": 0.6
+    },
+    {
+      "name": "RiverFord",
+      "kind": "ford",
+      "center_xy": [62.0, 12.0],
+      "radius_m": 3.5,
+      "flatten_strength": 0.45
+    }
+  ],
+  "obstacles": {
+    "rock_density": 0.65,
+    "cluster_count": 6,
+    "bedrock_sheets": 1,
+    "root_complexes": 9,
+    "fallen_logs": 7,
+    "tree_count": 130,
+    "shrub_count": 240,
+    "tussock_count": 900,
+    "pebble_count": 1400,
+    "twig_count": 900,
+    "include_snow_caps": false,
+    "include_ice_patches": false
+  },
+  "metadata": {
+    "preset_role": "low_relief_river_bench",
+    "description": "Low-relief riparian terrace network with floodplain loop and meadow camp clearing."
+  }
+}

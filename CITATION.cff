@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use LumiField in your robotics research or simulation pipeline, please cite it as below."
+title: "LumiField: DEM-First Agentic Procedural Outdoor Worlds and Dual-Layer OpenUSD Scene Compiler for Embodied Robotics"
+version: "0.2.0"
+date-released: "2026-12-18"
+license: Apache-2.0
+repository-code: "https://github.com/Lumisition-Robotics-Limited/LumiField"
+url: "https://lumisition-robotics-limited.github.io/LumiField/"
+authors:
+  - name: "Lumisition Robotics"
+keywords:
+  - embodied-robotics
+  - procedural-terrain
+  - openusd
+  - digital-elevation-model
+  - agentic-workflow
+  - mcp
+  - simulation

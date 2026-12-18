@@ -1,0 +1,80 @@
+{
+  "experiment": "E1_determinism_isolation_t1",
+  "preset_count": 5,
+  "all_repeat_byte_exact": true,
+  "all_obstacle_reseed_isolated": true,
+  "all_t1_terrain_preserved": true,
+  "wall_s": 33.32,
+  "rows": [
+    {
+      "preset": "dem_01_alpine_ridge",
+      "build_ms": 2181.47,
+      "scene_npz_sha256_prefix": "80e74e12945dba4c",
+      "repeat_byte_exact": true,
+      "obstacle_reseed_preserves_terrain": true,
+      "obstacle_reseed_changes_rocks": true,
+      "t1_terrain_preserved": true,
+      "t0_route_len_m": 99.18,
+      "t1_route_len_m": 100.01,
+      "t1_detour_delta_m": 0.83,
+      "t0_cost": 111.14,
+      "t1_cost": 118.51
+    },
+    {
+      "preset": "dem_02_valley_slope",
+      "build_ms": 1900.47,
+      "scene_npz_sha256_prefix": "59aa2b148fe4f161",
+      "repeat_byte_exact": true,
+      "obstacle_reseed_preserves_terrain": true,
+      "obstacle_reseed_changes_rocks": true,
+      "t1_terrain_preserved": true,
+      "t0_route_len_m": 99.55,
+      "t1_route_len_m": 99.84,
+      "t1_detour_delta_m": 0.29,
+      "t0_cost": 164.33,
+      "t1_cost": 168.03
+    },
+    {
+      "preset": "dem_03_glacial_basin",
+      "build_ms": 1835.76,
+      "scene_npz_sha256_prefix": "695bc9f59b685b45",
+      "repeat_byte_exact": true,
+      "obstacle_reseed_preserves_terrain": true,
+      "obstacle_reseed_changes_rocks": true,
+      "t1_terrain_preserved": true,
+      "t0_route_len_m": 105.55,
+      "t1_route_len_m": 106.43,
+      "t1_detour_delta_m": 0.88,
+      "t0_cost": 230.3,
+      "t1_cost": 240.06
+    },
+    {
+      "preset": "dem_04_river_bench",
+      "build_ms": 1849.27,
+      "scene_npz_sha256_prefix": "5583caa0b7c089a8",
+      "repeat_byte_exact": true,
+      "obstacle_reseed_preserves_terrain": true,
+      "obstacle_reseed_changes_rocks": true,
+      "t1_terrain_preserved": true,
+      "t0_route_len_m": 94.63,
+      "t1_route_len_m": 96.28,
+      "t1_detour_delta_m": 1.66,
+      "t0_cost": 99.66,
+      "t1_cost": 103.96
+    },
+    {
+      "preset": "dem_05_scree_gully",
+      "build_ms": 2100.68,
+      "scene_npz_sha256_prefix": "a26c6a2340d209a2",
+      "repeat_byte_exact": true,
+      "obstacle_reseed_preserves_terrain": true,
+      "obstacle_reseed_changes_rocks": true,
+      "t1_terrain_preserved": true,
+      "t0_route_len_m": 47.73,
+      "t1_route_len_m": 48.14,
+      "t1_detour_delta_m": 0.41,
+      "t0_cost": 67.43,
+      "t1_cost": 71.22
+    }
+  ]
+}

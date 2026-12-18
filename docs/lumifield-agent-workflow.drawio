@@ -1,0 +1,333 @@
+<mxfile host="app.diagrams.net" agent="LumiField" version="24.7.17">
+  <diagram id="lumifield-agent-workflow" name="LumiField v0.2 Architecture">
+    <mxGraphModel dx="1872" dy="1288" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1872" pageHeight="1288" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ==================== TITLE BANNER ==================== -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size:19px;&quot;&gt;LumiField v0.2 — Agentic Procedural Outdoor Scene Compiler &amp;amp; Active-Vision Isaac Sim Architecture&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#CBD5E1;&quot;&gt;Real 1 m USGS LiDAR DEM  →  4-Phase Coarse-to-Fine Active-Vision Loop (30 MCP Tools)  →  3-Gate Critic (+ Opt. Gate 4) &amp;amp; Anti-Cheat Patch  →  OpenUSD / Nav2 / MuJoCo &amp;amp; Embodied Tasks 01–03&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;fontColor=#F8FAFC;strokeColor=#1E293B;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="38" y="16" width="1792" height="62" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 1: TOP ENTRY LAYER & SIDECAR KNOWLEDGE ==================== -->
+        <mxCell id="g_entry" value="Entry Surfaces &amp;amp; Orchestration Clients" style="swimlane;whiteSpace=wrap;html=1;startSize=24;rounded=1;fillColor=#EFF6FF;strokeColor=#2563EB;fontColor=#1E3A8A;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="38" y="94" width="1240" height="104" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_cli" value="&lt;b&gt;Natural Language CLI&lt;/b&gt;&lt;br&gt;&lt;code&gt;lumifield agent &quot;&amp;lt;task&amp;gt;&quot; --strict-craft&lt;/code&gt;&lt;br&gt;OpenAI-Compat (&lt;code&gt;LUMIFIELD_LLM_*&lt;/code&gt;) / Heuristic + Budget" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#1E293B;fontSize=11;" vertex="1" parent="g_entry">
+          <mxGeometry x="16" y="32" width="340" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_mcp" value="&lt;b&gt;Live Isaac Sim Stdio MCP Server&lt;/b&gt;&lt;br&gt;&lt;code&gt;lumifield mcp --auto-sim --square-size 64&lt;/code&gt;&lt;br&gt;&lt;b&gt;30 JSON-Schema Tools + Native Image Blocks&lt;/b&gt; + 2 Resources" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#0F172A;fontSize=11;" vertex="1" parent="g_entry">
+          <mxGeometry x="376" y="32" width="484" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_dag" value="&lt;b&gt;Declarative YAML/JSON DAG Runner&lt;/b&gt;&lt;br&gt;&lt;code&gt;lumifield workflow run pipeline.yaml&lt;/code&gt;&lt;br&gt;Topological sort · SHA-256 provenance · &lt;code&gt;index.jsonl&lt;/code&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;fontColor=#1E293B;fontSize=11;" vertex="1" parent="g_entry">
+          <mxGeometry x="880" y="32" width="344" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g_skill" value="Sidecar Knowledge Layer (Prompt + Craft Spec)" style="swimlane;whiteSpace=wrap;html=1;startSize=24;rounded=1;fillColor=#FFFBEB;strokeColor=#D97706;fontColor=#92400E;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1298" y="94" width="532" height="104" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s_skill" value="&lt;b&gt;skills/lumifield-scene-compiler/SKILL.md&lt;/b&gt; + &lt;code&gt;realism-checklist.md&lt;/code&gt;&lt;br&gt;• 4-Phase Coarse-to-Fine protocol · Preview-first draft isolation · Y-fork stagger&lt;br&gt;• Injected into Planner prompt · Enforced in Gate 2 · Exposed as MCP Resource" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;fontColor=#78350F;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="g_skill">
+          <mxGeometry x="14" y="32" width="504" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 2: 4-PHASE COARSE-TO-FINE ACTIVE-VISION LOOP ==================== -->
+        <mxCell id="g_phases" value="L4 / L0 · Main 4-Phase Coarse-to-Fine Active-Vision Loop (Persistent NVIDIA Isaac Sim 5.1 Daemon · lumifield.sim + lumifield.agent + Deterministic Core)" style="swimlane;whiteSpace=wrap;html=1;startSize=26;rounded=1;fillColor=#F5F3FF;strokeColor=#6D28D9;strokeWidth=1.8;fontColor=#4C1D95;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="38" y="218" width="1792" height="444" as="geometry" />
+        </mxCell>
+
+        <!-- Phase 0 -->
+        <mxCell id="lane_p0" value="Phase 0 · Intent &amp;amp; Topography Retrieval" style="swimlane;whiteSpace=wrap;html=1;startSize=26;rounded=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#4C1D95;fontStyle=1;fontSize=11.5;" vertex="1" parent="g_phases">
+          <mxGeometry x="16" y="38" width="314" height="346" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p0_dem" value="&lt;b&gt;Morphology-Aware DEM Retrieval&lt;/b&gt;&lt;br&gt;&lt;code&gt;list_dems&lt;/code&gt; / &lt;code&gt;retrieve_dem&lt;/code&gt;&lt;br&gt;• Scores &lt;code&gt;nonplanar_relief_m&lt;/code&gt; &amp;amp; &lt;code&gt;plane_r2&lt;/code&gt;&lt;br&gt;• 5 geo-anonymized USGS 1 m LiDAR DEMs:&lt;br&gt;&amp;nbsp;&amp;nbsp;– &lt;code&gt;dem_03_glacial_basin&lt;/code&gt; (15.1 m)&lt;br&gt;&amp;nbsp;&amp;nbsp;– &lt;code&gt;dem_05_scree_gully&lt;/code&gt; (12.1 m)&lt;br&gt;&amp;nbsp;&amp;nbsp;– &lt;code&gt;alpine_ridge&lt;/code&gt; · &lt;code&gt;valley_slope&lt;/code&gt; · &lt;code&gt;river_bench&lt;/code&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#A78BFA;fontColor=#1E293B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="lane_p0">
+          <mxGeometry x="12" y="36" width="290" height="154" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p0_plan" value="&lt;b&gt;Intent → Schema-Validated Plan&lt;/b&gt;&lt;br&gt;• 2.5D A* (&lt;code&gt;plan_route_astar&lt;/code&gt; / &lt;code&gt;synthesize_network&lt;/code&gt;)&lt;br&gt;• Draft 2020-12 JSON Schema (&lt;code&gt;validate_plan&lt;/code&gt;)&lt;br&gt;• Hierarchical &lt;code&gt;SeedSpec&lt;/code&gt; + &lt;code&gt;DifficultyProfile&lt;/code&gt;&lt;br&gt;• 6 Robot Embodiments → &lt;b&gt;WorldPlan.json&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#A78BFA;fontColor=#1E293B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="lane_p0">
+          <mxGeometry x="12" y="208" width="290" height="126" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_p0_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7C3AED;strokeWidth=1.8;endArrow=classic;" edge="1" parent="lane_p0" source="p0_dem" target="p0_plan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Phase 1 -->
+        <mxCell id="lane_p1" value="Phase 1 · Low-Poly Greybox 4-View Design" style="swimlane;whiteSpace=wrap;html=1;startSize=26;rounded=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#4C1D95;fontStyle=1;fontSize=11.5;" vertex="1" parent="g_phases">
+          <mxGeometry x="358" y="38" width="388" height="346" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p1_init" value="&lt;b&gt;&lt;code&gt;sim_init_greybox&lt;/code&gt; (0.40 m Blockout)&lt;/b&gt;&lt;br&gt;• Fast contour-shaded terrain + bright ochre routes&lt;br&gt;• Color-coded semantic &lt;code&gt;LayoutAnchor&lt;/code&gt; proxies&lt;br&gt;&amp;nbsp;&amp;nbsp;(camp, boardwalk, puddle, mud, grove, boulder, cairn)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#A78BFA;fontColor=#1E293B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="lane_p1">
+          <mxGeometry x="12" y="36" width="364" height="88" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p1_mv" value="&lt;b&gt;&lt;code&gt;sim_capture_multiview&lt;/code&gt; (~0.87 s)&lt;/b&gt;&lt;br&gt;• 2×2 Contact Sheet (BEV + Uphill 3D + Opp 3D + Eye-Level)&lt;br&gt;• Returned as native MCP Image Blocks (&lt;code&gt;rgb&lt;/code&gt; / &lt;code&gt;semantic&lt;/code&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#1E293B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="lane_p1">
+          <mxGeometry x="12" y="142" width="364" height="82" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p1_edit" value="&lt;b&gt;Rapid Layout Iteration (~1.09 s Hot-Reload)&lt;/b&gt;&lt;br&gt;• &lt;code&gt;layout_upsert_anchor&lt;/code&gt; · &lt;code&gt;layout_remove_anchor&lt;/code&gt;&lt;br&gt;• &lt;code&gt;layout_update_route&lt;/code&gt; · &lt;code&gt;layout_list_anchors&lt;/code&gt;&lt;br&gt;• Cheaply refines composition, spacing &amp;amp; grades first" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#A78BFA;fontColor=#1E293B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="lane_p1">
+          <mxGeometry x="12" y="244" width="364" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_p1_init_mv" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7C3AED;strokeWidth=1.8;endArrow=classic;" edge="1" parent="lane_p1" source="p1_init" target="p1_mv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p1_mv_ed" value="inspect" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7C3AED;strokeWidth=1.5;endArrow=classic;fontSize=9.5;fontColor=#5B21B6;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="lane_p1" source="p1_mv" target="p1_edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p1_ed_mv" value="~1.09 s reload" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7C3AED;strokeWidth=1.5;endArrow=classic;fontSize=9.5;fontColor=#5B21B6;exitX=0.72;exitY=0;exitDx=0;exitDy=0;entryX=0.72;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="lane_p1" source="p1_edit" target="p1_mv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Phase 2 -->
+        <mxCell id="lane_p2" value="Phase 2 · Deterministic High-Poly Asset Lift (sim_lift_to_highpoly)" style="swimlane;whiteSpace=wrap;html=1;startSize=26;rounded=1;fillColor=#FFFFFF;strokeColor=#6D28D9;strokeWidth=1.8;fontColor=#4C1D95;fontStyle=1;fontSize=11.5;" vertex="1" parent="g_phases">
+          <mxGeometry x="774" y="38" width="542" height="346" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2_terr" value="&lt;b&gt;0.10 m Order-3 Cubic Terrain + &lt;code&gt;smin&lt;/code&gt; Bench-Cut&lt;/b&gt; (&lt;code&gt;topo&lt;/code&gt; + &lt;code&gt;core&lt;/code&gt;)&lt;br&gt;• Gaussian pre-smooth + &lt;code&gt;order=3&lt;/code&gt; cubic spline (9.98× less striation vs bilinear)&lt;br&gt;• Multi-branch &lt;code&gt;CubicSpline&lt;/code&gt; trails + polynomial &lt;code&gt;smin&lt;/code&gt; flares + 3.5 m junction-faded bench-cut" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#0F172A;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="lane_p2">
+          <mxGeometry x="12" y="36" width="518" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2_l12" value="&lt;b&gt;Layers 1–2 · Hydrology &amp;amp; Hazards&lt;/b&gt;&lt;br&gt;• D8 flow accumulation &amp;amp; TWI&lt;br&gt;• &lt;code&gt;friction_mu(x,y)&lt;/code&gt; &amp;amp; Bekker sinkage&lt;br&gt;• Flooded Puddles &amp;amp; Rutted Mud Mires&lt;br&gt;• Coupled 2.5D traversability cost grid" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#0F172A;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="lane_p2">
+          <mxGeometry x="12" y="124" width="251" height="106" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2_l34" value="&lt;b&gt;Layers 3–4 · Structures &amp;amp; Ecology&lt;/b&gt;&lt;br&gt;• Boardwalk · Signpost · Cairn · SupplyBox&lt;br&gt;• Neyman-Scott Rocks &amp;amp; Voronoi Bedrock&lt;br&gt;• 5-Whorl Conifers (trunks ∥ visual canopy)&lt;br&gt;• Swept-Corridor Clearance Solver" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#0F172A;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="lane_p2">
+          <mxGeometry x="279" y="124" width="251" height="106" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p2_l5" value="&lt;b&gt;Layer 5 · 616k-Vert 5-Layer Curvature PBR + Contact-AO + Geological Skirt&lt;/b&gt;&lt;br&gt;• 100% self-contained vertex &lt;code&gt;displayColor&lt;/code&gt; + roughness (&lt;b&gt;0 external textures&lt;/b&gt;)&lt;br&gt;• Emits Dual-Layer &lt;code&gt;scene.usdc&lt;/code&gt; (&lt;code&gt;/World/Physics/*&lt;/code&gt; ∥ &lt;code&gt;/World/Visual/*&lt;/code&gt;) + &lt;code&gt;FieldIR&lt;/code&gt; (&lt;code&gt;scene.npz&lt;/code&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#1E1B4B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="lane_p2">
+          <mxGeometry x="12" y="248" width="518" height="86" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_p2_t_12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="lane_p2" source="p2_terr" target="p2_l12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p2_t_34" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="lane_p2" source="p2_terr" target="p2_l34">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p2_12_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="lane_p2" source="p2_l12" target="p2_l5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p2_34_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="lane_p2" source="p2_l34" target="p2_l5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Phase 3 -->
+        <mxCell id="lane_p3" value="Phase 3 · Active-Vision 6-DoF Inspection &amp;amp; Surgical Repair" style="swimlane;whiteSpace=wrap;html=1;startSize=26;rounded=1;fillColor=#FFFFFF;strokeColor=#7C3AED;fontColor=#4C1D95;fontStyle=1;fontSize=11.5;" vertex="1" parent="g_phases">
+          <mxGeometry x="1344" y="38" width="432" height="346" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p3_cam" value="&lt;b&gt;Isaac Sim 5.1 RTX &lt;code&gt;omni.replicator&lt;/code&gt; 6-DoF Observer&lt;/b&gt;&lt;br&gt;• &lt;code&gt;camera_move&lt;/code&gt; · &lt;code&gt;camera_set_pose&lt;/code&gt; · &lt;code&gt;camera_snap_view&lt;/code&gt;&lt;br&gt;• &lt;code&gt;camera_capture&lt;/code&gt; (~0.22 s/frame, native Image Blocks):&lt;br&gt;&amp;nbsp;&amp;nbsp;– &lt;b&gt;RGB&lt;/b&gt; + &lt;b&gt;Metric Depth&lt;/b&gt; + &lt;b&gt;15-Class Semantic Segmentation&lt;/b&gt;&lt;br&gt;• Inspects junctions, boulders, boardwalks &amp;amp; steep bends" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#1E293B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="lane_p3">
+          <mxGeometry x="12" y="36" width="408" height="132" as="geometry" />
+        </mxCell>
+
+        <mxCell id="p3_rep" value="&lt;b&gt;In-Place Surgical Self-Repair &amp;amp; Audit Log&lt;/b&gt;&lt;br&gt;• &lt;code&gt;world_edit_region&lt;/code&gt; (clear_obstacles / flatten / sculpt_* / add_*)&lt;br&gt;• &lt;code&gt;world_place_prop&lt;/code&gt; (boardwalk / signpost / cairn / supply_box / fallen_log)&lt;br&gt;• &lt;code&gt;world_set_lighting&lt;/code&gt; · &lt;code&gt;sim_status&lt;/code&gt;&lt;br&gt;• Live USD hot-patch + appends &lt;b&gt;&lt;code&gt;edit_log.jsonl&lt;/code&gt;&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#A78BFA;fontColor=#1E293B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="lane_p3">
+          <mxGeometry x="12" y="198" width="408" height="136" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_p3_c_r" value="defect found" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7C3AED;strokeWidth=1.6;endArrow=classic;fontSize=9.5;fontColor=#5B21B6;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="lane_p3" source="p3_cam" target="p3_rep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p3_r_c" value="re-capture (~0.22 s)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#7C3AED;strokeWidth=1.6;endArrow=classic;fontSize=9.5;fontColor=#5B21B6;exitX=0.72;exitY=0;exitDx=0;exitDy=0;entryX=0.72;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="lane_p3" source="p3_rep" target="p3_cam">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Cross-phase arrows -->
+        <mxCell id="e_p0_p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5B21B6;strokeWidth=2.2;endArrow=classic;" edge="1" parent="g_phases" source="lane_p0" target="lane_p1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p1_p2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5B21B6;strokeWidth=2.2;endArrow=classic;" edge="1" parent="g_phases" source="lane_p1" target="lane_p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_p2_p3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#5B21B6;strokeWidth=2.2;endArrow=classic;" edge="1" parent="g_phases" source="lane_p2" target="lane_p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Persistent Daemon & 30-Tool Bus Footer -->
+        <mxCell id="p_daemon" value="&lt;b&gt;Persistent NVIDIA Isaac Sim 5.1 Daemon (&lt;code&gt;lumifield.sim&lt;/code&gt;) + Shared 30-Tool JSON-Schema Bus&lt;/b&gt;  —  Uniform &lt;code&gt;{ok, tool, data, issues, error}&lt;/code&gt; (14 Compiler/Task + 7 Greybox→Highpoly + 9 Active-Vision Tools) · Preview-First &lt;code&gt;draft_r{k}/&lt;/code&gt; Isolation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#8B5CF6;fontColor=#4C1D95;fontSize=11;" vertex="1" parent="g_phases">
+          <mxGeometry x="16" y="396" width="1760" height="36" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 3: 3-GATE AUTOMATED CRITIC (+ OPT. GATE 4) & ANTI-CHEAT REPAIR ==================== -->
+        <mxCell id="g_critic" value="L3 · 3-Gate Automated Critic (+ Optional Gate 4 Cycles Audit), Anti-Cheat Whitelisted Patch Repair &amp;amp; Replayable Ledger (lumifield.agent.diagnostics / patcher)" style="swimlane;whiteSpace=wrap;html=1;startSize=26;rounded=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.8;fontColor=#065F46;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="38" y="684" width="1792" height="260" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g1" value="&lt;b&gt;Gate 1 · 2.5D Directional A*&lt;/b&gt;&lt;br&gt;• 8-connected 3D arc length&lt;br&gt;• Directional grade &amp;amp; cross-slope&lt;br&gt;• Obstacle-inflated cost field&lt;br&gt;• Reachability &amp;amp; detour ratio" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#10B981;fontColor=#064E3B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="g_critic">
+          <mxGeometry x="16" y="36" width="282" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g2" value="&lt;b&gt;Gate 2 · Quantitative Realism Craft&lt;/b&gt;&lt;br&gt;• Multi-branch hierarchy &amp;amp; edge ext&lt;br&gt;• Y-fork stagger (&amp;ge; 3–6 m vs X-cross)&lt;br&gt;• Junction shrub sightline (&amp;gt; 2.4 m)&lt;br&gt;• Enforces &lt;code&gt;SKILL.md&lt;/code&gt; anti-patterns" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#10B981;fontColor=#064E3B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="g_critic">
+          <mxGeometry x="320" y="36" width="294" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g3" value="&lt;b&gt;Gate 3 · Geometry &amp;amp; Clearance&lt;/b&gt;&lt;br&gt;• Grid finiteness &amp;amp; mesh integrity&lt;br&gt;• Grade / cross-slope &amp;amp; step &amp;le; 0.15 m&lt;br&gt;• Zero rigid swept-corridor intrusions&lt;br&gt;• Relocate / downgrade / reject audit" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#10B981;fontColor=#064E3B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="g_critic">
+          <mxGeometry x="636" y="36" width="294" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g4" value="&lt;b&gt;Gate 4 (Optional) · Cycles 5-View Audit&lt;/b&gt;&lt;br&gt;• 5 canonical Cycles OPTIX views&lt;br&gt;• 4 weather presets + uphill 3D view&lt;br&gt;• Live Isaac RTX RGBD+Seg review&lt;br&gt;• Quantitative exposure / chroma check" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;strokeWidth=1.8;fontColor=#064E3B;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="g_critic">
+          <mxGeometry x="952" y="36" width="290" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_gate" value="&lt;b&gt;3 Core Gates&lt;br&gt;Passed?&lt;/b&gt;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;strokeWidth=2;fontColor=#713F12;fontSize=11;" vertex="1" parent="g_critic">
+          <mxGeometry x="1276" y="41" width="124" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_promote" value="&lt;b&gt;Promote &amp;amp; Deliver (&lt;code&gt;accepted/&lt;/code&gt;)&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Verified &lt;code&gt;FieldIR&lt;/code&gt; (&lt;code&gt;scene.npz&lt;/code&gt;, 13 grids)&lt;br&gt;• &lt;code&gt;scene_card.png&lt;/code&gt; + &lt;code&gt;traversability_cost.png&lt;/code&gt;&lt;br&gt;• Dual-Layer &lt;code&gt;scene.usdc&lt;/code&gt; + Cycles renders&lt;br&gt;• Triggers Round-Trip Simulator Exporters&lt;br&gt;• Triggers T0 → T1 Mutator &amp;amp; Task 01–03 Pack&lt;br&gt;• Writes SHA-256 entry to &lt;code&gt;index.jsonl&lt;/code&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="g_critic">
+          <mxGeometry x="1454" y="36" width="322" height="212" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_patch" value="&lt;b&gt;Issue-Driven Whitelisted JSON-Patch Repair&lt;/b&gt; (&lt;code&gt;agent/patcher.py&lt;/code&gt; + &lt;code&gt;agent/router.py&lt;/code&gt;)&lt;br&gt;• Reads pinpoint &lt;code&gt;Issue.code / where / fix_hints&lt;/code&gt; → invokes &lt;code&gt;plan_route_astar&lt;/code&gt;, staggers Y-forks, adjusts &lt;code&gt;bench_flatten&lt;/code&gt; or &lt;code&gt;dem_id&lt;/code&gt;&lt;br&gt;• &lt;b&gt;Anti-Cheat Whitelist&lt;/b&gt;: Locks &lt;code&gt;/embodiment/*&lt;/code&gt; by default (agent cannot relax robot grade limits) · Bounded by &lt;code&gt;AgentBudget(max_rounds, max_tools)&lt;/code&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontColor=#7F1D1D;fontSize=10.5;align=left;spacingLeft=10;" vertex="1" parent="g_critic">
+          <mxGeometry x="16" y="176" width="914" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="c_trace" value="&lt;b&gt;Replayable Ledger &amp;amp; Honest Rejection&lt;/b&gt;&lt;br&gt;• &lt;code&gt;trace.jsonl&lt;/code&gt; + &lt;code&gt;agent_summary.json&lt;/code&gt; (plans, tools, latencies, patches, seeds)&lt;br&gt;• Budget exhausted → honest &lt;code&gt;REJECTED&lt;/code&gt; archived in &lt;code&gt;rejected_last/&lt;/code&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#0D9488;fontColor=#115E59;fontSize=10.5;align=left;spacingLeft=10;" vertex="1" parent="g_critic">
+          <mxGeometry x="952" y="176" width="448" height="72" as="geometry" />
+        </mxCell>
+
+        <!-- Critic internal edges -->
+        <mxCell id="e_g1_g2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=1.8;endArrow=classic;" edge="1" parent="g_critic" source="g1" target="g2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g2_g3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=1.8;endArrow=classic;" edge="1" parent="g_critic" source="g2" target="g3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g3_g4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=1.8;endArrow=classic;" edge="1" parent="g_critic" source="g3" target="g4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_g4_gate" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=1.8;endArrow=classic;" edge="1" parent="g_critic" source="g4" target="c_gate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gate_ok" value="YES" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#16A34A;strokeWidth=2.2;endArrow=classic;fontStyle=1;fontSize=11;fontColor=#15803D;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.26;entryDx=0;entryDy=0;" edge="1" parent="g_critic" source="c_gate" target="c_promote">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_gate_no" value="NO (Issue[])" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=classic;fontStyle=1;fontSize=10;fontColor=#B91C1C;exitX=0.25;exitY=0.75;exitDx=0;exitDy=0;entryX=0.92;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="g_critic" source="c_gate" target="c_patch">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1307" y="160" />
+              <mxPoint x="857" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gate_rej" value="budget = 0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#64748B;strokeWidth=1.5;dashed=1;endArrow=classic;fontSize=10;fontColor=#475569;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.86;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="g_critic" source="c_gate" target="c_trace">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 4: DOWNSTREAM INTEROP & EMBODIED TASKS ==================== -->
+        <mxCell id="g_interop" value="L1 / L2 · Round-Trip Verified Multi-Simulator Exporters &amp;amp; Runtime Query (lumifield.interop + traversability)" style="swimlane;whiteSpace=wrap;html=1;startSize=24;rounded=1;fillColor=#FFF7ED;strokeColor=#EA580C;strokeWidth=1.6;fontColor=#9A3412;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="38" y="976" width="936" height="292" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ex_usd" value="&lt;b&gt;Dual-Layer OpenUSD (Isaac Sim)&lt;/b&gt;&lt;br&gt;&lt;code&gt;scene.usdc&lt;/code&gt; + &lt;code&gt;isaac_sim_manifest.json&lt;/code&gt;&lt;br&gt;• Auto &lt;code&gt;pxr&lt;/code&gt; / headless Blender bridge&lt;br&gt;• &lt;b&gt;0 external asset refs&lt;/b&gt; (self-contained)&lt;br&gt;• &lt;code&gt;/World/Physics/*&lt;/code&gt; ∥ &lt;code&gt;/World/Visual/*&lt;/code&gt;&lt;br&gt;• Zero visual collider leaks (&lt;code&gt;verify_usd&lt;/code&gt;)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C2410C;strokeWidth=2;fontColor=#431407;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="g_interop">
+          <mxGeometry x="16" y="36" width="304" height="124" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ex_sims" value="&lt;b&gt;ROS2 / MuJoCo / Engines&lt;/b&gt;&lt;br&gt;• &lt;b&gt;ROS2/Nav2&lt;/b&gt;: &lt;code&gt;nav2_map.pgm + .yaml&lt;/code&gt;&lt;br&gt;• &lt;b&gt;MuJoCo&lt;/b&gt;: &lt;code&gt;MJCF scene.xml + hfield&lt;/code&gt;&lt;br&gt;• &lt;b&gt;16-bit Heightmap&lt;/b&gt;: &amp;lt; 1 mm quant error&lt;br&gt;• &lt;b&gt;Wavefront OBJ&lt;/b&gt;: terrain + rigid meshes&lt;br&gt;• All round-trip &lt;code&gt;verify()&lt;/code&gt; audited" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;fontColor=#7C2D12;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="g_interop">
+          <mxGeometry x="336" y="36" width="292" height="124" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ex_query" value="&lt;b&gt;&lt;code&gt;FieldIR.load()&lt;/code&gt; Query API&lt;/b&gt;&lt;br&gt;&lt;code&gt;lumifield query&lt;/code&gt; / Python SDK&lt;br&gt;• &lt;code&gt;height_at&lt;/code&gt; / &lt;code&gt;normal_at&lt;/code&gt; / &lt;code&gt;slope_at&lt;/code&gt;&lt;br&gt;• &lt;code&gt;cost_at&lt;/code&gt; / &lt;code&gt;friction_at&lt;/code&gt;&lt;br&gt;• &lt;code&gt;is_traversable&lt;/code&gt; / &lt;code&gt;nearest_route&lt;/code&gt;&lt;br&gt;• On-demand 2.5D &lt;code&gt;plan_path(s, g)&lt;/code&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EA580C;fontColor=#7C2D12;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="g_interop">
+          <mxGeometry x="644" y="36" width="276" height="124" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ex_verify" value="&lt;b&gt;Plugin Registry (&lt;code&gt;entry_points&lt;/code&gt;), Determinism &amp;amp; Release Compliance&lt;/b&gt;&lt;br&gt;• Extensible &lt;code&gt;Exporter&lt;/code&gt; protocol + &lt;code&gt;lumifield doctor&lt;/code&gt; runtime diagnostics · Strict metric Z-up (&lt;code&gt;metersPerUnit = 1.0&lt;/code&gt;, &lt;code&gt;allow_pickle=False&lt;/code&gt;)&lt;br&gt;• Bit-exact &lt;code&gt;scene.npz&lt;/code&gt; SHA-256 determinism (E1) · &lt;code&gt;scripts/audit_release.py&lt;/code&gt; (0 host-path, credential, internal-repo, or geo-metadata leaks)&lt;br&gt;• 100% Procedural &amp;amp; Self-Contained Apache-2.0 Output (0 external texture/mesh packs required)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEDD5;strokeColor=#FB923C;fontColor=#9A3412;fontSize=10.5;align=left;spacingLeft=10;" vertex="1" parent="g_interop">
+          <mxGeometry x="16" y="174" width="904" height="104" as="geometry" />
+        </mxCell>
+
+        <!-- Right bottom: T0->T1 Mutation & Embodied Tasks -->
+        <mxCell id="g_tasks" value="L3 · T0 → T1 Dynamic Mutator, Embodied Task 01–03 Pack &amp;amp; Empirical Verification" style="swimlane;whiteSpace=wrap;html=1;startSize=24;rounded=1;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=1.6;fontColor=#075985;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1002" y="976" width="828" height="292" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tk_mut" value="&lt;b&gt;T0 → T1 Dynamic Mutator&lt;/b&gt; (&lt;code&gt;agent/mutator.py&lt;/code&gt;)&lt;br&gt;• &lt;code&gt;fallen_log_blockage&lt;/code&gt; · &lt;code&gt;rockfall_cluster&lt;/code&gt;&lt;br&gt;• &lt;code&gt;obstacle_reseed&lt;/code&gt; · &lt;code&gt;difficulty_escalation&lt;/code&gt;&lt;br&gt;• Verifies bit-exact base terrain SHA-256&lt;br&gt;• Computes 2.5D A* replan detour Δ (+0.29–1.66 m)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0284C7;fontColor=#0C4A6E;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="g_tasks">
+          <mxGeometry x="16" y="36" width="384" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tk_pack" value="&lt;b&gt;Embodied Task 01–03 Pack&lt;/b&gt; (&lt;code&gt;lumifield.tasks&lt;/code&gt;)&lt;br&gt;• &lt;b&gt;Task 01&lt;/b&gt;: All-Terrain Locomotion (T0)&lt;br&gt;• &lt;b&gt;Task 02&lt;/b&gt;: Dynamic Wild VLN (T0 → T1 detour)&lt;br&gt;• &lt;b&gt;Task 03&lt;/b&gt;: Mobile Manipulation (stone pad + supply box)&lt;br&gt;• 6-DoF trajectories + &lt;b&gt;20 Hz closed-loop slip rollouts&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0369A1;strokeWidth=2;fontColor=#0C4A6E;fontSize=10.5;align=left;spacingLeft=8;" vertex="1" parent="g_tasks">
+          <mxGeometry x="416" y="36" width="396" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="tk_bench" value="&lt;b&gt;Empirical Verification Suite (&lt;code&gt;E1–E4&lt;/code&gt; Verified · &lt;code&gt;76/76 pytest&lt;/code&gt; · &lt;code&gt;make reproduce&lt;/code&gt;)&lt;/b&gt;&lt;br&gt;• &lt;b&gt;E1 Determinism&lt;/b&gt;: 5/5 DEMs bit-exact &lt;code&gt;scene.npz&lt;/code&gt; SHA-256  |  &lt;b&gt;E2 Difficulty&lt;/b&gt;: 50/50 (100%) pass across 5 DEMs × 5 levels&lt;br&gt;• &lt;b&gt;E3 Core Craft Ablation&lt;/b&gt;: 9.98× less striation (&lt;code&gt;order=3&lt;/code&gt; cubic) · 5 → 0 clearance intrusions · A* peak grade 26.9° → 18.3°&lt;br&gt;• &lt;b&gt;E4 Embodied Tasks&lt;/b&gt;: 5/5 T0 Locomotion · 5/5 T1 VLN Detours (0 collisions) · 5/5 Task 03 Reach · Biome slip separation (215.8 vs 5.4)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0C4A6E;fontSize=10.5;align=left;spacingLeft=10;" vertex="1" parent="g_tasks">
+          <mxGeometry x="16" y="160" width="796" height="118" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_mut_pack" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;strokeWidth=1.8;endArrow=classic;" edge="1" parent="g_tasks" source="tk_mut" target="tk_pack">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CROSS-LAYER CONNECTORS ==================== -->
+        <!-- CLI -> Phase 0 -->
+        <mxCell id="x_cli_p0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="e_cli" target="lane_p0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- MCP -> 4-Phase Loop -->
+        <mxCell id="x_mcp_phases" value="JSON-RPC 2.0 + Image Blocks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1D4ED8;strokeWidth=2.2;endArrow=classic;startArrow=classic;fontSize=10;fontColor=#1E40AF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.345;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="e_mcp" target="g_phases">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- DAG -> 4-Phase Loop -->
+        <mxCell id="x_dag_phases" value="DAG orchestration" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563EB;strokeWidth=1.8;endArrow=classic;fontSize=10;fontColor=#1E40AF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.587;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="e_dag" target="g_phases">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Skill -> 4-Phase Loop -->
+        <mxCell id="x_skill_phases" value="4-Phase protocol &amp;amp; prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D97706;strokeWidth=1.8;dashed=1;endArrow=classic;fontSize=10;fontColor=#B45309;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.852;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_skill" target="g_phases">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Skill -> 3-Gate Critic (right gutter) -->
+        <mxCell id="x_skill_critic" value="Gate 2 craft rules" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D97706;strokeWidth=1.8;dashed=1;endArrow=classic;fontSize=10;fontColor=#B45309;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s_skill" target="g_critic">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1852" y="156" />
+              <mxPoint x="1852" y="814" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 4-Phase Loop -> 3-Gate Critic -->
+        <mxCell id="x_phases_critic" value="draft FieldIR + scene.usdc + RTX/Cycles views" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=2.2;endArrow=classic;fontStyle=1;fontSize=10;fontColor=#065F46;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="g_phases" target="g_critic">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Anti-Cheat Patch -> 4-Phase Loop (left gutter) -->
+        <mxCell id="x_patch_phases" value="whitelisted PatchOp[]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#DC2626;strokeWidth=2.2;endArrow=classic;fontStyle=1;fontSize=10;fontColor=#B91C1C;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_patch" target="g_phases">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="16" y="896" />
+              <mxPoint x="16" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Promote -> Interop Exporters -->
+        <mxCell id="x_prom_interop" value="verified T0 FieldIR &amp;amp; USD" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#EA580C;strokeWidth=2.2;endArrow=classic;fontStyle=1;fontSize=10;fontColor=#C2410C;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_promote" target="g_interop">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1573" y="960" />
+              <mxPoint x="506" y="960" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Promote -> Embodied Tasks & T0->T1 -->
+        <mxCell id="x_prom_tasks" value="verified T0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;strokeWidth=2.2;endArrow=classic;fontStyle=1;fontSize=10;fontColor=#0369A1;exitX=0.72;exitY=1;exitDx=0;exitDy=0;entryX=0.87;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="c_promote" target="g_tasks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Interop FieldIR -> Tasks -->
+        <mxCell id="x_interop_tasks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;strokeWidth=1.8;dashed=1;endArrow=classic;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="g_interop" target="g_tasks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

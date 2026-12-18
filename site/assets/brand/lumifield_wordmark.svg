@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 88" role="img" aria-label="LumiField">
+  <defs>
+    <linearGradient id="lf-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4760"/>
+      <stop offset="100%" stop-color="#E61E3B"/>
+    </linearGradient>
+  </defs>
+  <text x="2" y="68" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif" font-size="76" font-weight="800" letter-spacing="-3.2">
+    <tspan fill="#F7F7F8">Lumi</tspan><tspan fill="url(#lf-red)">Field</tspan>
+  </text>
+</svg>

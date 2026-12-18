@@ -1,0 +1,48 @@
+name: lumifield_alpine_robotics_pipeline
+seed: 20261208
+steps:
+  - id: compile_hero
+    uses: agent_compile
+    params:
+      name: hero_agent_world
+      task: "Build an alpine ridge trail network with 3 branches for a quadruped Go2 at medium difficulty with fallen log T1 mutation"
+      backend: heuristic
+      max_rounds: 4
+      strict_craft: true
+      render_maps: true
+      export_targets: [nav2, heightmap16]
+      mutate_t1_kind: fallen_log_blockage
+
+  - id: build_dataset_batch
+    uses: build_batch
+    params:
+      presets: [alpine_ridge, valley_slope, river_bench]
+      difficulties: [easy, hard]
+      seeds: [20261208]
+      render_maps: false
+
+  - id: run_three_gate_critic
+    uses: critique
+    needs: [build_dataset_batch]
+    params:
+      strict_craft: false
+      render_cards: true
+
+  - id: fork_t1_blockages
+    uses: mutate_t1
+    needs: [run_three_gate_critic]
+    params:
+      kind: fallen_log_blockage
+      station_frac: 0.50
+
+  - id: export_simulators
+    uses: export
+    needs: [run_three_gate_critic]
+    params:
+      targets: [nav2, mujoco, heightmap16, obj]
+
+  - id: curate_dataset
+    uses: dataset_index
+    needs: [compile_hero, run_three_gate_critic, export_simulators]
+    params:
+      filename: index.jsonl

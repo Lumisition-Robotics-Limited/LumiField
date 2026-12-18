@@ -1,0 +1,31 @@
+name: Feature Request
+description: Propose a new biome, exporter, MCP tool, or embodied robotics task
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem / Use Case
+      description: What robotics simulation or scene-compilation workflow does this enable?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Design
+      description: Describe the CLI, Python API, schema, or exporter behavior you have in mind.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Affected Areas
+      options:
+        - label: DEM / Topography (`lumifield.topo`)
+        - label: Routes / Carving / Obstacles (`lumifield.core`, `lumifield.obstacles`)
+        - label: World Complexity / Hydrology / PBR (`lumifield.world`)
+        - label: Traversability / 2.5D A* (`lumifield.traversability`)
+        - label: Agentic Compiler / MCP / Live Sim (`lumifield.agent`, `lumifield.sim`)
+        - label: Simulator Exporters (`lumifield.interop`, `lumifield.export`)
+        - label: Embodied Tasks / Benchmarks (`lumifield.tasks`, `experiments/`)

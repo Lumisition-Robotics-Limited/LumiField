@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  core-test-and-audit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install LumiField with dev & agent extras
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[dev]"
+
+      - name: Run runtime doctor
+        run: lumifield doctor
+
+      - name: Run full pytest suite
+        run: pytest -q
+
+      - name: Run release compliance audit
+        run: python scripts/audit_release.py --root .
+
+      - name: Compile standalone examples
+        run: |
+          python -m py_compile examples/quickstart_alpine.py examples/custom_dem_example.py examples/agent_workflow_example.py
+
+  optional-usd:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install LumiField with OpenUSD extra
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[usd,dev]"
+
+      - name: Verify dual-layer OpenUSD export and stage audit
+        run: |
+          lumifield build --preset alpine_ridge --seed 20261208 -o /tmp/lf_usd_ci --usd --no-maps
+          lumifield verify /tmp/lf_usd_ci
+          python scripts/audit_release.py --root . --check-output /tmp/lf_usd_ci

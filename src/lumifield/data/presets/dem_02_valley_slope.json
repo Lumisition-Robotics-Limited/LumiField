@@ -1,0 +1,105 @@
+{
+  "plan_id": "dem_02_valley_slope",
+  "dem_id": "dem_02_valley_slope",
+  "biome": "woodland",
+  "width_m": 96.0,
+  "height_m": 64.0,
+  "spacing_m": 0.1,
+  "micro_relief_m": 0.07,
+  "embodiment": {
+    "footprint_width_m": 0.65,
+    "footprint_length_m": 0.96,
+    "max_grade_deg": 22.0,
+    "max_cross_slope_deg": 15.0,
+    "step_over_height_m": 0.15,
+    "clearance_margin_m": 0.15
+  },
+  "routes": [
+    {
+      "name": "Main",
+      "label": "Valley Ascent Trail",
+      "tier": "primary",
+      "control_points_xy": [
+        [5.0, 16.0],
+        [20.0, 22.0],
+        [38.0, 28.0],
+        [56.0, 35.0],
+        [74.0, 42.0],
+        [91.0, 48.0]
+      ],
+      "half_width_m": 1.1,
+      "width_profile": null,
+      "wear": 0.85,
+      "bench_flatten": 0.72,
+      "is_loop": false
+    },
+    {
+      "name": "ContourLoop",
+      "label": "Lower Contour Loop",
+      "tier": "secondary",
+      "control_points_xy": [
+        [38.0, 28.0],
+        [46.0, 18.0],
+        [60.0, 14.0],
+        [74.0, 20.0],
+        [78.0, 32.0],
+        [74.0, 42.0]
+      ],
+      "half_width_m": 0.92,
+      "width_profile": null,
+      "wear": 0.68,
+      "bench_flatten": 0.7,
+      "is_loop": false
+    },
+    {
+      "name": "NorthSpur",
+      "label": "North Terrace Fork",
+      "tier": "spur",
+      "control_points_xy": [
+        [56.0, 35.0],
+        [48.0, 45.0],
+        [34.0, 53.0],
+        [16.0, 57.0]
+      ],
+      "half_width_m": 0.88,
+      "width_profile": null,
+      "wear": 0.62,
+      "bench_flatten": 0.68,
+      "is_loop": false
+    }
+  ],
+  "zones": [
+    {
+      "name": "TrailheadFlat",
+      "kind": "clearing",
+      "center_xy": [16.0, 34.0],
+      "radius_m": 4.0,
+      "flatten_strength": 0.45
+    },
+    {
+      "name": "UpperBench",
+      "kind": "overlook",
+      "center_xy": [84.0, 34.0],
+      "radius_m": 3.5,
+      "flatten_strength": 0.4
+    }
+  ],
+  "obstacles": {
+    "rock_density": 0.85,
+    "cluster_count": 7,
+    "bedrock_sheets": 2,
+    "root_complexes": 10,
+    "fallen_logs": 8,
+    "tree_count": 160,
+    "shrub_count": 220,
+    "tussock_count": 700,
+    "pebble_count": 1000,
+    "twig_count": 1100,
+    "include_snow_caps": false,
+    "include_ice_patches": false
+  },
+  "metadata": {
+    "preset_role": "woodland_valley_slope",
+    "description": "Forested hillside ascent with lower contour loop and northern terrace spur."
+  }
+}

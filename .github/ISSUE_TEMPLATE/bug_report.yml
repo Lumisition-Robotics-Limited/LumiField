@@ -1,0 +1,35 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in LumiField
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Describe the bug
+      description: Clear and concise summary of what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Exact CLI command, Python snippet, or MCP tool sequence.
+      placeholder: |
+        lumifield build --preset alpine_ridge --seed 20261208 -o ./out/repro
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Environment (`lumifield doctor`)
+      description: Paste output of `lumifield doctor` and OS/Python details.
+      render: shell
+    validations:
+      required: false

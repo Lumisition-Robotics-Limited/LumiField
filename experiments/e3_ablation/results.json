@@ -1,0 +1,38 @@
+{
+  "experiment": "E3_craft_and_module_ablation",
+  "wall_s": 9.35,
+  "ablations": [
+    {
+      "name": "Cubic (order=3) vs Bilinear (order=1) DEM Resampling",
+      "metric": "slope_laplacian_rms_deg",
+      "with_module": 0.0495,
+      "without_module": 0.4937,
+      "improvement_ratio": 9.98,
+      "interpretation": "Lower is smoother (less 1 m bilinear cross-hatch striation)."
+    },
+    {
+      "name": "Swept-Corridor Clearance Solver",
+      "metric": "rigid_corridor_intrusions",
+      "with_module": 0,
+      "without_module": 5,
+      "solver_passed": true,
+      "interpretation": "Clearance solver eliminates all rigid corridor intrusions (0 violations)."
+    },
+    {
+      "name": "2.5D Kinodynamic A* Routing (scree_gully)",
+      "metric": "route_max_grade_deg",
+      "with_module": 18.25,
+      "without_module": 26.86,
+      "limit_deg": 26.0,
+      "interpretation": "2.5D A* routes along gentler contours to slash peak grade on steep terrain."
+    },
+    {
+      "name": "Sidehill Bench-Cut Flattening (valley_slope)",
+      "metric": "max_cross_slope_deg",
+      "with_module": 10.573,
+      "without_module": 12.419,
+      "junction_jump_with_m": 0.0244,
+      "interpretation": "Bench-cut lowers sidehill cross-slope while junction fade keeps Z-jump <= 0.15 m."
+    }
+  ]
+}
